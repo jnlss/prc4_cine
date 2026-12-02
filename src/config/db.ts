@@ -2,7 +2,12 @@ import { Collection, MongoClient } from "mongodb";
 import type { PeliculaT, ReservaT, SalaT, SesionT } from "../models/types.js";
 
 
-const client = new MongoClient("mongodb+srv://xxx:yyy@zzz.psg05yw.mongodb.net/");
+const MONGODB_URI = process.env.MONGODB_URI;
+if (!MONGODB_URI) {
+    throw new Error("Falta la variable MONGODB_URI en el archivo .env");
+}
+
+const client = new MongoClient(MONGODB_URI);
 
 
 let peliculasCollection: Collection<PeliculaT>;
@@ -13,7 +18,7 @@ let reservasCollection: Collection<ReservaT>
 export const connectDB = async () => {
     await client.connect();
 
-    const db = client.db("Cluster0");
+    const db = client.db(process.env.MONGODB_DATABASE ?? "prc4_cine");
 
     peliculasCollection = db.collection<PeliculaT>("peliculas");
 
